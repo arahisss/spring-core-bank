@@ -18,9 +18,6 @@ public class UserService {
         this.accountService = accountService;
         this.users = new HashMap<>();
         userCount = 1;
-//        users.forEach(user ->
-//                this.usersMap.put(userCount++, user)
-//        );
     }
 
     public User createUser(String login) {

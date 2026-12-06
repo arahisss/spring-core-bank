@@ -20,22 +20,19 @@ public class AccountDepositCommand implements OperationCommand {
         System.out.println("Enter account id:");
         Integer accountId = consoleInput.inputInteger();
 
-        if (accountId != null) {
-            var account = accountService.getAccount(accountId);
-            if (account != null) {
-                System.out.println("Enter amount:");
-                Integer amount = consoleInput.inputInteger();
+        if (accountId == null) {
+            return;
+        }
 
-                if (amount != null) {
-                    try {
-                        accountService.deposit(accountId, amount);
-                        System.out.println("Deposited " + amount + " to account " + accountId + ". New balance: " + account.getMoneyAmount());
-                    } catch (IllegalArgumentException e) {
-                        System.out.println(e.getMessage());
-                    }
-                }
-            } else {
-                System.out.println("Account with id=" + accountId + " not found");
+        System.out.println("Enter amount:");
+        Integer amount = consoleInput.inputInteger();
+
+        if (amount != null) {
+            try {
+                var account = accountService.deposit(accountId, amount);
+                System.out.println("Deposited " + amount + " to account " + accountId + ". New balance: " + account.getMoneyAmount());
+            } catch (IllegalArgumentException e) {
+                System.out.println(e.getMessage());
             }
         }
     }

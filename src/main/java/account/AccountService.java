@@ -17,11 +17,6 @@ public class AccountService {
         this.accountProperties = accountProperties;
         accounts = new HashMap<>();
         accountCount = 1;
-//        this.accounts = accounts.stream()
-//                .collect(Collectors.toMap(
-//                        Account::getId,
-//                        account -> account
-//                ));
     }
 
     public Account createAccount(User user) {
@@ -38,24 +33,53 @@ public class AccountService {
     }
 
     public Account deposit(Integer accountId, Integer amount) {
-       Account account = getAccount(accountId);
+        if (accountId < 1) {
+            throw new IllegalArgumentException("Invalid account id");
+        }
 
-       if (account == null) {
-           throw new IllegalArgumentException("Account with id=" + accountId + " not found");
-       }
+        Account account = getAccount(accountId);
+        if (account == null) {
+            throw new IllegalArgumentException("Account with id=" + accountId + " not found");
+        }
 
-       if (amount <= 0) {
-           throw new IllegalArgumentException("Amount must be greater than zero");
-       }
+        if (amount < 1) {
+            throw new IllegalArgumentException("Amount must be greater than zero");
+        }
 
-       Integer currentAmount = account.getMoneyAmount();
+        int currentAmount = account.getMoneyAmount();
+        if (amount > Integer.MAX_VALUE - currentAmount) {
+            throw new IllegalArgumentException("Amount cannot be greater than the maximum allowed amount");
+        }
 
-       if (amount > Integer.MAX_VALUE - currentAmount) {
-           throw new IllegalArgumentException("Amount cannot be greater than the maximum allowed amount");
-       }
+        account.setMoneyAmount(currentAmount + amount);
+        return account;
+    }
 
-       account.setMoneyAmount(currentAmount + amount);
-       return account;
+
+    public Account withdraw(Integer accountId, Integer amount) {
+        if (accountId < 1) {
+            throw new IllegalArgumentException("Invalid account id");
+        }
+
+        Account account = getAccount(accountId);
+        if (account == null) {
+            throw new IllegalArgumentException("Account with id=" + accountId + " not found");
+        }
+
+        if (amount < 1) {
+            throw new IllegalArgumentException("Amount must be greater than zero");
+        }
+
+        int currentAmount = account.getMoneyAmount();
+
+        if (amount > currentAmount) {
+            throw new IllegalStateException(
+                    "Error: insufficient funds on account id="
+                    + accountId + ", moneyAmount=" + currentAmount + ", attempted withdraw=" + amount
+            );
+        }
+        account.setMoneyAmount(currentAmount - amount);
+        return account;
     }
 
 }
