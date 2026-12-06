@@ -2,12 +2,23 @@ package user;
 
 import account.Account;
 
+import java.util.ArrayList;
 import java.util.List;
+import java.util.stream.Collectors;
 
 public class User {
     private int id;
     private String login;
-    private List<Account> accounts;
+    private List<Account> accounts = new ArrayList<>();
+
+    public User(int id, String login) {
+        this.id = id;
+        this.login = login;
+    }
+
+    public void addAccount(Account account) {
+        accounts.add(account);
+    }
 
     public int getId() {
         return id;
@@ -31,5 +42,11 @@ public class User {
 
     public void setAccounts(List<Account> accounts) {
         this.accounts = accounts;
+    }
+
+    @Override
+    public String toString() {
+        return "User{id=" + id + ", login=\'" + login + "\', accounts=[" +
+                accounts.stream().map(Account::toString).collect(Collectors.joining(", ")) + "]}";
     }
 }

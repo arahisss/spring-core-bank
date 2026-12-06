@@ -5,13 +5,16 @@ import console.OperationsConsoleListener;
 import operations.ConsoleOperationType;
 import operations.OperationCommand;
 import org.springframework.stereotype.Component;
+import user.UserService;
 
 @Component
 public class UserCreateCommand implements OperationCommand {
     private final ConsoleInput consoleInput;
+    private final UserService userService;
 
-    public UserCreateCommand(ConsoleInput consoleInput) {
+    public UserCreateCommand(ConsoleInput consoleInput, UserService userService) {
         this.consoleInput = consoleInput;
+        this.userService = userService;
     }
 
     @Override
@@ -20,7 +23,11 @@ public class UserCreateCommand implements OperationCommand {
         String name = consoleInput.inputString();
 
         if (name != null) {
-            // вызов UserService
+            if (userService.existsByLogin(name.toLowerCase())) {
+                System.out.println("Login already exists!");
+            } else {
+                System.out.println(userService.createUser(name).toString());
+            }
         }
     }
 
