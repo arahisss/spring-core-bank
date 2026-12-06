@@ -24,4 +24,12 @@ public class User {
     public void setLogin(String login) {
         this.login = login;
     }
+
+    public List<Account> getAccounts() {
+        return accounts;
+    }
+
+    public void setAccounts(List<Account> accounts) {
+        this.accounts = accounts;
+    }
 }

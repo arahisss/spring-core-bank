@@ -1,4 +1,7 @@
 package operations;
 
-public class OperationCommand {
+
+public interface OperationCommand {
+    void execute();
+    ConsoleOperationType getOperationType();
 }
