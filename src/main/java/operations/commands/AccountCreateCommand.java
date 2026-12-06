@@ -35,7 +35,7 @@ public class AccountCreateCommand implements OperationCommand {
                 var account = accountService.createAccount(user);
                 System.out.println("Account created: " + account.toString());
             } else {
-                System.out.println("User with id " + userId + " not found");
+                System.out.println("User with id=" + userId + " not found");
             }
         }
     }
