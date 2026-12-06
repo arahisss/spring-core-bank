@@ -1,18 +1,21 @@
 package console;
 
-import operations.ConsoleOperationType;
-import operations.OperationCommand;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
-
-import java.util.ArrayList;
-import java.util.List;
 import java.util.Scanner;
-
 
 @Component
 public class ConsoleInput {
     private final Scanner scanner = new Scanner(System.in);
+
+    public Integer inputInteger() {
+        Integer input = null;
+        try {
+            input = Integer.parseInt(scanner.nextLine().trim());
+        } catch (NumberFormatException  e) {
+            System.out.println("Invalid input! Id should be an integer");
+        }
+        return input;
+    }
 
     public String inputString() {
         String inputString = scanner.nextLine().trim();
@@ -21,7 +24,7 @@ public class ConsoleInput {
 
     public boolean checkEmptyInput(String input) {
         if (input.isEmpty()) {
-            System.out.println("Command can't be empty");
+            System.out.println("Invalid input! Command can't be empty");
             return false;
         }
         return true;

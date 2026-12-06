@@ -27,7 +27,7 @@ public class OperationsConsoleListener {
                 "ACCOUNT_WITHDRAW, ACCOUNT_TRANSFER, ACCOUNT_CLOSE, EXIT");
 
         while (true) {
-            System.out.println("Enter command:");
+            System.out.println("\nEnter command:");
             String inputCommand = consoleInput.inputString();
 
             if (inputCommand != null) {

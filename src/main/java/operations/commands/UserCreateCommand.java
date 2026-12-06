@@ -26,7 +26,8 @@ public class UserCreateCommand implements OperationCommand {
             if (userService.existsByLogin(name.toLowerCase())) {
                 System.out.println("Login already exists!");
             } else {
-                System.out.println(userService.createUser(name).toString());
+                var user = userService.createUser(name);
+                System.out.println("User created: " + user.toString());
             }
         }
     }

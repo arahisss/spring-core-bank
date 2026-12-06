@@ -26,9 +26,13 @@ public class UserService {
     public User createUser(String login) {
         User user = new User(userCount, login);
         users.put(userCount, user);
-        userCount++;
         accountService.createAccount(user);
+        userCount++;
         return user;
+    }
+
+    public User findById(Integer id) {
+        return users.get(id);
     }
 
     public boolean existsByLogin(String login) {

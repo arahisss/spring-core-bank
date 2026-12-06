@@ -23,10 +23,13 @@ public class AccountService {
 //                ));
     }
 
-    public void createAccount(User user) {
+    public Account createAccount(User user) {
         Account account = new Account(accountCount, user.getId(), accountProperties.getDefaultAmount());
         accounts.put(accountCount, account);
         user.addAccount(account);
+        accountCount++;
+
+        return account;
     }
 
 }
