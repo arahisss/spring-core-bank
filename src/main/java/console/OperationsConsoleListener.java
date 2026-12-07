@@ -22,33 +22,35 @@ public class OperationsConsoleListener {
     }
 
     public void run() {
-        System.out.println("MiniBank started. Type EXIT to stop.");
-        System.out.println("Available commands: USER_CREATE, SHOW_ALL_USERS, ACCOUNT_CREATE, ACCOUNT_DEPOSIT,\n" +
-                "ACCOUNT_WITHDRAW, ACCOUNT_TRANSFER, ACCOUNT_CLOSE, EXIT");
-
+        init();
         while (true) {
             System.out.println("\nEnter command:");
             String inputCommand = consoleInput.inputString();
 
-            if (inputCommand != null) {
-                try {
-                    ConsoleOperationType operationType
-                            = ConsoleOperationType.valueOf(inputCommand.toUpperCase());
-
-                    if (operationType == ConsoleOperationType.EXIT) {
-                        System.out.println("Exiting.");
-                        break;
-                    }
-                    runCommand(operationType);
-
-                } catch (IllegalArgumentException exception) {
-                    System.out.println("Invalid command. Please try again.");
-                }
+            if (inputCommand == null) {
+                System.out.println("MiniBank stopped.");
+                break;
+            }
+            if (inputCommand.isEmpty()) {
+                continue;
+            }
+            try {
+                ConsoleOperationType operationType
+                        = ConsoleOperationType.valueOf(inputCommand.toUpperCase());
+                runCommand(operationType);
+            } catch (IllegalArgumentException exception) {
+                System.out.println("Invalid command. Please try again.");
             }
         }
     }
 
+    public void init() {
+        System.out.println("MiniBank started. Type EXIT to stop.");
+        System.out.println("Available commands: USER_CREATE, SHOW_ALL_USERS, ACCOUNT_CREATE, ACCOUNT_DEPOSIT,\n" +
+                "ACCOUNT_WITHDRAW, ACCOUNT_TRANSFER, ACCOUNT_CLOSE, EXIT");
+    }
+
     public void runCommand(ConsoleOperationType operationType) {
-        commandMap.get(operationType).execute(); // выполнение операции по типу ConsoleOperationType
+        commandMap.get(operationType).execute();
     }
 }

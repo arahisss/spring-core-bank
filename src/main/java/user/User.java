@@ -44,9 +44,13 @@ public class User {
         this.accounts = accounts;
     }
 
+    public void removeAccount(Account account) {
+        accounts.remove(account);
+    }
+
     @Override
     public String toString() {
-        return "User{id=" + id + ", login=\'" + login + "\', accounts=[" +
+        return "User{id=" + id + ", login='" + login + "', accounts=[" +
                 accounts.stream().map(Account::toString).collect(Collectors.joining(", ")) + "]}";
     }
 }

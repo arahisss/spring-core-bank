@@ -6,8 +6,7 @@ import org.springframework.stereotype.Service;
 import java.util.HashMap;
 import java.util.Map;
 
-// сервис управления пользователями: создание, поиск по ID,
-//получение списка
+
 @Service
 public class UserService {
     private final AccountService accountService;
@@ -38,5 +37,11 @@ public class UserService {
 
     public Map<Integer, User> getAllUsers() {
         return users;
+    }
+
+    public void removeAccount(Integer accountId) {
+        var account = accountService.close(accountId);
+        User user = users.get(account.getUserId());
+        user.removeAccount(account);
     }
 }

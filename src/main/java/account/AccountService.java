@@ -6,7 +6,6 @@ import user.User;
 import java.util.HashMap;
 import java.util.Map;
 
-// сервис управления счетами: создание, пополнение, снятие, перевод, закрытие
 @Component
 public class AccountService {
     private final AccountProperties accountProperties;
@@ -38,12 +37,9 @@ public class AccountService {
 
     public Account deposit(Integer accountId, Integer amount) {
         Account account = findAccountById(accountId);
-
-        if (amount < 1) {
-            throw new IllegalArgumentException("Amount must be greater than zero");
-        }
-
+        checkPositiveAmount(amount);
         int currentAmount = account.getMoneyAmount();
+
         if (amount > Integer.MAX_VALUE - currentAmount) {
             throw new IllegalArgumentException("Amount cannot be greater than the maximum allowed amount");
         }
@@ -52,14 +48,9 @@ public class AccountService {
         return account;
     }
 
-
     public Account withdraw(Integer accountId, Integer amount) {
         Account account = findAccountById(accountId);
-
-        if (amount < 1) {
-            throw new IllegalArgumentException("Amount must be greater than zero");
-        }
-
+        checkPositiveAmount(amount);
         int currentAmount = account.getMoneyAmount();
 
         if (amount > currentAmount) {
@@ -79,9 +70,7 @@ public class AccountService {
         int sourceAmount = sourceAccount.getMoneyAmount();
         int targetAmount = targetAccount.getMoneyAmount();
 
-        if (amount < 1) {
-            throw new IllegalArgumentException("Amount must be greater than zero");
-        }
+        checkPositiveAmount(amount);
         if (sourceAccount == targetAccount) {
             throw new IllegalArgumentException("Source and target account id must be different");
         }
@@ -106,4 +95,25 @@ public class AccountService {
         targetAccount.setMoneyAmount((int) (targetAmount + (amount * (1 - commission))));
     }
 
+    public Account close(Integer accountId) {
+        Account account = findAccountById(accountId);
+        int userId = account.getUserId();
+        int minAccountId = accounts.values().stream()
+                .filter(ac -> ac.getUserId() == userId && ac.getId() != accountId)
+                .mapToInt(Account::getId)
+                .min()
+                .orElseThrow(() -> new IllegalArgumentException("Cannot close an account with id=" + accountId
+                        + " because it's the user's (id=" + userId + ") only account."
+                ));
+
+        transfer(accountId, minAccountId, account.getMoneyAmount());
+        accounts.remove(accountId);
+        return account;
+    }
+
+    public void checkPositiveAmount(Integer amount) {
+        if (amount < 1) {
+            throw new IllegalArgumentException("Amount must be greater than zero");
+        }
+    }
 }

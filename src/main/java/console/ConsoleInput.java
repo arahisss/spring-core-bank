@@ -25,8 +25,11 @@ public class ConsoleInput {
     }
 
     public String inputString() {
+        if (!scanner.hasNextLine()) {
+            return null;
+        }
         String inputString = scanner.nextLine().trim();
-        return checkEmptyInput(inputString) ? inputString : null;
+        return checkEmptyInput(inputString) ? inputString : "";
     }
 
     public boolean checkEmptyInput(String input) {
