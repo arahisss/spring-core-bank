@@ -27,7 +27,7 @@ public class AccountCreateCommand implements OperationCommand {
     @Override
     public void execute() {
         System.out.println("Enter user id:");
-        Integer userId = consoleInput.inputInteger();
+        Integer userId = consoleInput.inputPositiveInteger();
 
         if (userId != null) {
             User user = userService.findById(userId);

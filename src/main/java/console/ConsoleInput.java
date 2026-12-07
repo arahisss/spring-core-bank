@@ -1,20 +1,27 @@
 package console;
 
 import org.springframework.stereotype.Component;
+
+import java.util.InputMismatchException;
 import java.util.Scanner;
 
 @Component
 public class ConsoleInput {
     private final Scanner scanner = new Scanner(System.in);
 
-    public Integer inputInteger() {
-        Integer input = null;
+    public Integer inputPositiveInteger() {
         try {
-            input = Integer.parseInt(scanner.nextLine().trim());
+            int input = Integer.parseInt(scanner.nextLine().trim());
+            if (input < 1) {
+                throw new InputMismatchException("Value must be greater than zero");
+            }
+            return input;
         } catch (NumberFormatException  e) {
-            System.out.println("Invalid input! Id should be an integer");
+            System.out.println("Invalid input! Value should be an integer");
+        } catch (InputMismatchException e) {
+            System.out.println(e.getMessage());
         }
-        return input;
+        return null;
     }
 
     public String inputString() {

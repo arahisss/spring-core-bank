@@ -6,11 +6,31 @@ import org.springframework.stereotype.Component;
 @Component
 public class AccountProperties {
 
-    @Value("${account.default-amount}")
-    private int defaultAmount;
+//    @Value("${account.default-amount}")
+//    private int defaultAmount;
+//
+//    @Value("${account.transfer-commission}")
+//    private double transferCommission;
 
-    @Value("${account.transfer-commission}")
-    private double transferCommission;
+    private final int defaultAmount;
+    private final double transferCommission;
+    public AccountProperties(
+            @Value("${account.default-amount}") int defaultAmount,
+            @Value("${account.transfer-commission}") double transferCommission
+    ) {
+        if (defaultAmount < 0) {
+            throw new IllegalArgumentException(
+                    "account.default-amount must be >= 0");
+        }
+        if (!Double.isFinite(transferCommission)
+                || transferCommission < 0 || transferCommission > 1) {
+            throw new IllegalArgumentException(
+                    "account.transfer-commission must be a finite value in [0, 1]");
+        }
+        this.defaultAmount = defaultAmount;
+        this.transferCommission = transferCommission;
+    }
+
 
     public int getDefaultAmount() {
         return defaultAmount;

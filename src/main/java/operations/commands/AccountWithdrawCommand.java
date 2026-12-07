@@ -19,14 +19,14 @@ public class AccountWithdrawCommand implements OperationCommand {
     @Override
     public void execute() {
         System.out.println("Enter account id:");
-        Integer accountId = consoleInput.inputInteger();
+        Integer accountId = consoleInput.inputPositiveInteger();
 
         if (accountId == null) {
             return;
         }
 
         System.out.println("Enter amount:");
-        Integer amount = consoleInput.inputInteger();
+        Integer amount = consoleInput.inputPositiveInteger();
 
         if (amount != null) {
             try {

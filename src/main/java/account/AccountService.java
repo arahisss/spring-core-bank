@@ -28,19 +28,16 @@ public class AccountService {
         return account;
     }
 
-    public Account getAccount(Integer accountId) {
-        return accounts.get(accountId);
-    }
-
-    public Account deposit(Integer accountId, Integer amount) {
-        if (accountId < 1) {
-            throw new IllegalArgumentException("Invalid account id");
-        }
-
-        Account account = getAccount(accountId);
+    public Account findAccountById(Integer accountId) {
+        Account account = accounts.get(accountId);
         if (account == null) {
             throw new IllegalArgumentException("Account with id=" + accountId + " not found");
         }
+        return account;
+    }
+
+    public Account deposit(Integer accountId, Integer amount) {
+        Account account = findAccountById(accountId);
 
         if (amount < 1) {
             throw new IllegalArgumentException("Amount must be greater than zero");
@@ -57,14 +54,7 @@ public class AccountService {
 
 
     public Account withdraw(Integer accountId, Integer amount) {
-        if (accountId < 1) {
-            throw new IllegalArgumentException("Invalid account id");
-        }
-
-        Account account = getAccount(accountId);
-        if (account == null) {
-            throw new IllegalArgumentException("Account with id=" + accountId + " not found");
-        }
+        Account account = findAccountById(accountId);
 
         if (amount < 1) {
             throw new IllegalArgumentException("Amount must be greater than zero");
@@ -80,6 +70,40 @@ public class AccountService {
         }
         account.setMoneyAmount(currentAmount - amount);
         return account;
+    }
+
+    public void transfer(Integer sourceAccountId, Integer targetAccountId, Integer amount) {
+        Account sourceAccount = findAccountById(sourceAccountId);
+        Account targetAccount = findAccountById(targetAccountId);
+
+        int sourceAmount = sourceAccount.getMoneyAmount();
+        int targetAmount = targetAccount.getMoneyAmount();
+
+        if (amount < 1) {
+            throw new IllegalArgumentException("Amount must be greater than zero");
+        }
+        if (sourceAccount == targetAccount) {
+            throw new IllegalArgumentException("Source and target account id must be different");
+        }
+
+        if (amount > sourceAmount) {
+            throw new IllegalStateException(
+                    "Error: insufficient funds on account id="
+                            + sourceAccountId + ", moneyAmount=" + sourceAmount + ", attempted withdraw=" + amount
+            );
+        }
+
+        if (amount > Integer.MAX_VALUE - targetAmount) {
+            throw new IllegalArgumentException("Amount cannot be greater than the maximum allowed amount");
+        }
+
+        double commission = 0;
+        if (sourceAccount.getUserId() != targetAccount.getUserId()) {
+            commission = accountProperties.getTransferCommission();
+        }
+
+        sourceAccount.setMoneyAmount(sourceAmount - amount);
+        targetAccount.setMoneyAmount((int) (targetAmount + (amount * (1 - commission))));
     }
 
 }
