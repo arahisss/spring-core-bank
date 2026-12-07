@@ -39,4 +39,10 @@ public class ConsoleInput {
         }
         return true;
     }
+
+    public void printMenu() {
+        System.out.println("MiniBank started. Type EXIT to stop.");
+        System.out.println("Available commands: USER_CREATE, SHOW_ALL_USERS, ACCOUNT_CREATE, ACCOUNT_DEPOSIT,\n" +
+                "ACCOUNT_WITHDRAW, ACCOUNT_TRANSFER, ACCOUNT_CLOSE, EXIT");
+    }
 }

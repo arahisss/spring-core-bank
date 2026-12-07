@@ -1,7 +1,6 @@
 package operations.commands;
 
 import console.ConsoleInput;
-import console.OperationsConsoleListener;
 import operations.ConsoleOperationType;
 import operations.OperationCommand;
 import org.springframework.stereotype.Component;
@@ -20,15 +19,17 @@ public class UserCreateCommand implements OperationCommand {
     @Override
     public void execute() {
         System.out.println("Enter login:");
-        String name = consoleInput.inputString();
+        String login = consoleInput.inputString();
 
-        if (name != null) {
-            if (userService.existsByLogin(name.toLowerCase())) {
-                System.out.println("Login already exists!");
-            } else {
-                var user = userService.createUser(name);
-                System.out.println("User created: " + user.toString());
-            }
+        if (login == null) {
+            return;
+        }
+
+        if (userService.existsByLogin(login.toLowerCase())) {
+            System.out.println("Login already exists!");
+        } else {
+            var user = userService.createUser(login);
+            System.out.println("User created: " + user.toString());
         }
     }
 

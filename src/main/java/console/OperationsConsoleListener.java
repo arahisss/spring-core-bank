@@ -22,7 +22,7 @@ public class OperationsConsoleListener {
     }
 
     public void run() {
-        init();
+        consoleInput.printMenu();
         while (true) {
             System.out.println("\nEnter command:");
             String inputCommand = consoleInput.inputString();
@@ -38,16 +38,14 @@ public class OperationsConsoleListener {
                 ConsoleOperationType operationType
                         = ConsoleOperationType.valueOf(inputCommand.toUpperCase());
                 runCommand(operationType);
+
+                if (operationType == ConsoleOperationType.EXIT) {
+                    break;
+                }
             } catch (IllegalArgumentException exception) {
                 System.out.println("Invalid command. Please try again.");
             }
         }
-    }
-
-    public void init() {
-        System.out.println("MiniBank started. Type EXIT to stop.");
-        System.out.println("Available commands: USER_CREATE, SHOW_ALL_USERS, ACCOUNT_CREATE, ACCOUNT_DEPOSIT,\n" +
-                "ACCOUNT_WITHDRAW, ACCOUNT_TRANSFER, ACCOUNT_CLOSE, EXIT");
     }
 
     public void runCommand(ConsoleOperationType operationType) {

@@ -37,7 +37,6 @@ public class AccountService {
 
     public Account deposit(Integer accountId, Integer amount) {
         Account account = findAccountById(accountId);
-        checkPositiveAmount(amount);
         int currentAmount = account.getMoneyAmount();
 
         if (amount > Integer.MAX_VALUE - currentAmount) {
@@ -50,7 +49,6 @@ public class AccountService {
 
     public Account withdraw(Integer accountId, Integer amount) {
         Account account = findAccountById(accountId);
-        checkPositiveAmount(amount);
         int currentAmount = account.getMoneyAmount();
 
         if (amount > currentAmount) {
@@ -70,7 +68,6 @@ public class AccountService {
         int sourceAmount = sourceAccount.getMoneyAmount();
         int targetAmount = targetAccount.getMoneyAmount();
 
-        checkPositiveAmount(amount);
         if (sourceAccount == targetAccount) {
             throw new IllegalArgumentException("Source and target account id must be different");
         }
@@ -109,11 +106,5 @@ public class AccountService {
         transfer(accountId, minAccountId, account.getMoneyAmount());
         accounts.remove(accountId);
         return account;
-    }
-
-    public void checkPositiveAmount(Integer amount) {
-        if (amount < 1) {
-            throw new IllegalArgumentException("Amount must be greater than zero");
-        }
     }
 }
