@@ -1,9 +1,12 @@
 package console;
 
+import operations.ConsoleOperationType;
 import org.springframework.stereotype.Component;
 
+import java.util.Arrays;
 import java.util.InputMismatchException;
 import java.util.Scanner;
+import java.util.stream.Collectors;
 
 @Component
 public class ConsoleInput {
@@ -42,7 +45,10 @@ public class ConsoleInput {
 
     public void printMenu() {
         System.out.println("MiniBank started. Type EXIT to stop.");
-        System.out.println("Available commands: USER_CREATE, SHOW_ALL_USERS, ACCOUNT_CREATE, ACCOUNT_DEPOSIT,\n" +
-                "ACCOUNT_WITHDRAW, ACCOUNT_TRANSFER, ACCOUNT_CLOSE, EXIT");
+        String availableCommands = Arrays.stream(ConsoleOperationType.values())
+                .map(ConsoleOperationType::name)
+                .collect(Collectors.joining(", "));
+
+        System.out.println("Available commands: " + availableCommands);
     }
 }
