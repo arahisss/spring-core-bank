@@ -1,5 +1,13 @@
+import config.ApplicationConfiguration;
+import console.OperationsConsoleListener;
+import org.springframework.context.annotation.AnnotationConfigApplicationContext;
+
 public class Main {
+
     public static void main(String[] args) {
-        System.out.println("test");
+        AnnotationConfigApplicationContext context =
+                new AnnotationConfigApplicationContext(ApplicationConfiguration.class);
+        OperationsConsoleListener operationsConsoleListener = context.getBean(OperationsConsoleListener.class);
+        operationsConsoleListener.run();
     }
 }
